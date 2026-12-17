@@ -6251,4 +6251,7 @@ export default {
   "Hold each rep (s)": "প্রতি রেপে ধরে রাখা (সেকেন্ড)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "প্রতি রেপ: পজিশনে যান, {0} সেকেন্ড ধরে রাখুন, তারপর বিশ্রামে ফিরুন। ওয়ার্কআউটে গাইড আপনার হয়ে গুনে দেয়।",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "রিহ্যাব ও নিয়ন্ত্রিত ব্যায়ামের জন্য: প্রতি রেপে পজিশনে থামুন। 0 মানে বন্ধ।",
+  "Set done: {0}": "সেট শেষ: {0}",
+  "Reps sets run by themselves": "রেপের সেট নিজে থেকেই চলে",
+  "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "প্রতিটি রেপের সেট তার টেম্পো অনুযায়ী চলে, না থাকলে প্রতি রেপে 3 সেকেন্ড, তারপর বিশ্রাম আর পরের সেট। ওয়ার্কআউটের নিচের বার থেকে শুরু করুন, আর আগে শেষ করতে সম্পন্ন চাপুন।",
 }

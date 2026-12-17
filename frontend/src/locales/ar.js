@@ -6227,4 +6227,7 @@ export default {
   "Hold each rep (s)": "الثبات في كل تكرار (ث)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "كل تكرار: اتخذ الوضعية، اثبت {0} ث، ثم عُد للراحة. أثناء التمرين يعدّ الدليل عنك.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "لإعادة التأهيل والتمارين المضبوطة: توقف في الوضعية في كل تكرار. 0 يعني إيقاف.",
+  "Set done: {0}": "اكتملت المجموعة: {0}",
+  "Reps sets run by themselves": "مجموعات التكرارات تعمل تلقائيًا",
+  "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "تسير كل مجموعة تكرارات على توقيت إيقاعها، أو 3 ثوانٍ لكل تكرار، ثم راحتها والمجموعة التالية. ابدأ من الشريط أسفل التمرين، واضغط تم لإنهاء مجموعة مبكرًا.",
 }

@@ -1,6 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useUI } from '../store/useUI.js'
-import { t } from '../lib/i18n.js'
+import { useStore } from '../store/useStore.js'
+import { guidedRepAt } from '../lib/auto-holds.js'
+import { t, tn } from '../lib/i18n.js'
 import { REST_MAX } from '../lib/duration.js'
 import { durationSheet } from './DurationWheel.jsx'
 import { Button } from './ui.jsx'
@@ -98,7 +100,13 @@ export default function RestTimer() {
   const countIn = useUI(s => s.countIn)
   const autoSay = useUI(s => s.autoSay)
   const { addRest, skipRest, pauseRest, resumeRest, finishWorkEarly, stopWork, goNow, stopAuto } = useUI()
-  const on = countIn || work || timer
+  // Play (lib/auto-holds.js): with nothing counting on the workout screen and a next set that runs
+  // by itself, the bar offers to start it, and the chain carries the workout on from there.
+  // Read again whenever the workout or a setting changes (the store's S), which is what peek reads.
+  const bound = useUI(s => s.autoBound)
+  useStore(s => s.S)
+  const playNext = bound && !countIn && !work && !timer ? useUI.getState().peekAuto?.() : null
+  const on = countIn || work || timer || playNext
   const actsRef = useRef(null)
   const skipFits = useSkipFits(actsRef, [!!timer && !work, t('Skip'), t('Dismiss')])
   // The page keeps room at its bottom for the bar (index.css body.resting), so the last set and
@@ -123,6 +131,16 @@ export default function RestTimer() {
   // reads a region that changes, not one that arrives with its words already in it).
   const say = <span className="vh" role="status" aria-live="polite">{autoSay}</span>
   if (!on) return say
+  if (playNext) return <>{say}
+    <div id="timer" className="play auto">
+      <div className="tclock">
+        <span className="lbl">{playNext.reps ? playNext.label + ' · ' + tn('{0} rep', '{0} reps', playNext.reps) : playNext.label}</span>
+      </div>
+      <div className="acts">
+        <Button size="sm" variant="primary" icon="play" onClick={() => useUI.getState().playAuto?.()}>{t('Start')}</Button>
+      </div>
+    </div>
+  </>
   const pct = Math.max(0, Math.min(100, ((on.left ?? on.total) / on.total) * 100))
 
   if (countIn) {
@@ -151,7 +169,7 @@ export default function RestTimer() {
       <div className="bar" aria-hidden="true"><i style={{ transform: `scaleX(${pct / 100})` }} /></div>
       <div className="tclock">
         <span className="t">{work.left <= 0 && work.overtime ? '+' + clock(-work.left) : clock(work.left)}</span>
-        {work.label && <span className="lbl">{work.paused ? t('Paused') + ' · ' + work.label : work.label}</span>}
+        {work.label && <span className="lbl">{(work.paused ? t('Paused') + ' · ' : '') + work.label + (work.owner?.reps ? ' · ' + t('Rep {0} of {1}', guidedRepAt(work), work.owner.reps) : '')}</span>}
       </div>
       <div className="acts">
         {!work.auto && <Button size="sm" onClick={stopWork}>{t('Cancel')}</Button>}

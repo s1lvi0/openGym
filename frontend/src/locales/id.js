@@ -6137,4 +6137,7 @@ export default {
   "Hold each rep (s)": "Tahan tiap repetisi (dtk)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "Tiap repetisi: ke posisi, tahan {0} dtk, kembali istirahat. Saat latihan, panduan menghitungnya untukmu.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "Untuk rehabilitasi dan gerakan terkontrol: diam di posisi pada tiap repetisi. 0 berarti mati.",
+  "Set done: {0}": "Set selesai: {0}",
+  "Reps sets run by themselves": "Set repetisi berjalan otomatis",
+  "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "Setiap set repetisi berjalan mengikuti tempo-nya, atau 3 detik per repetisi, lalu istirahat dan set berikutnya. Mulai dari bilah di bawah latihan, dan ketuk Selesai untuk mengakhiri set lebih awal.",
 };

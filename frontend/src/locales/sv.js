@@ -6219,4 +6219,7 @@ export default {
   "Hold each rep (s)": "Håll varje rep (s)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "Varje rep: in i positionen, håll {0} s, tillbaka till vila. Under passet räknar en guide åt dig.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "För rehab och kontrollerat arbete: stanna i positionen på varje rep. 0 är av.",
+  "Set done: {0}": "Set klart: {0}",
+  "Reps sets run by themselves": "Set med repetitioner går av sig själva",
+  "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "Varje set med repetitioner går efter sitt tempo, eller 3 sekunder per repetition, sedan vilan och nästa set. Starta från fältet under passet och tryck Klar för att avsluta ett set tidigare.",
 }

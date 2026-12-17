@@ -6138,4 +6138,7 @@ export default {
   "Hold each rep (s)": "Výdrž v každém opakování (s)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "Každé opakování: do pozice, výdrž {0} s, zpět do klidu. Při tréninku za tebe počítá průvodce.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "Pro rehabilitaci a kontrolovaný pohyb: v každém opakování zůstaň v pozici. 0 je vypnuto.",
+  "Set done: {0}": "Série hotová: {0}",
+  "Reps sets run by themselves": "Série s opakováními běží samy",
+  "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "Každá série opakování běží podle svého tempa, jinak 3 sekundy na opakování, pak pauza a další série. Spusť ji z lišty pod tréninkem a klepnutím na Hotovo sérii ukončíš dřív.",
 }

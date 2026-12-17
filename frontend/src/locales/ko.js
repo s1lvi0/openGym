@@ -6172,4 +6172,7 @@ export default {
   "Hold each rep (s)": "매 반복 유지 (초)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "매 반복: 자세를 잡고 {0}초 유지한 뒤 휴식 자세로. 운동 중에는 가이드가 대신 세어 줘요.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "재활과 통제된 운동용: 매 반복마다 그 자세에서 멈춰요. 0이면 꺼짐.",
+  "Set done: {0}": "세트 완료: {0}",
+  "Reps sets run by themselves": "반복 세트가 알아서 진행돼요",
+  "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "반복 세트마다 템포에 맞춰, 템포가 없으면 반복당 3초로 진행되고 휴식 후 다음 세트로 넘어가요. 운동 아래 바에서 시작하고, 일찍 끝내려면 완료를 누르세요.",
 }

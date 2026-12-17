@@ -12,7 +12,14 @@
 // never a count of intervals, so a phone that was locked or asleep catches up from the clock: a
 // hold that ran out meanwhile is logged with its planned seconds, at the time it ended, and its
 // rest is as far along as it would have been.
+//
+// Reps sets that run themselves (Settings → Workout → "Reps sets run by themselves", the Play
+// mode): a set of reps joins the same chain as a hold of its length, its reps at the exercise's
+// tempo (lib/tempo.js), or GUIDED_REP_SEC a rep without one. At 0 its set is ticked with the reps
+// it asked for, and the rest and the next set follow as after a hold. Done ends it early, also
+// ticked: you lift faster than the clock, the clock never decides you lifted less.
 import { nextOpenSet } from './workout-keys.js'
+import { tempoOf, repSec } from './tempo.js'
 import { isWarmupRow } from './workout-model.ts'
 import { ownSetRest, restSecFor, sideRestFor, warmupRestSecFor } from './supersetFlow.js'
 import { pyramidRestFor } from './pyramid.js'
@@ -52,20 +59,61 @@ export function holdPlanSec (row) {
   return Math.max(1, Math.round(plan))
 }
 
+/** A rep with no tempo of its own takes this long when a reps set runs by itself. */
+export const GUIDED_REP_SEC = 3
+
 /**
- * The hold the chain starts next: `{ idx, i, id, plan, current }` (entry, set, exercise id, its
- * seconds, and whether it is in the exercise marked current), or null when the next thing to do
- * is not a timed set that starts by itself. A reps set, a per-side reps row or an exercise with
- * auto off ends the chain there: the workout goes on as it always did.
+ * Whether reps sets run by themselves for an exercise in the running workout: the profile's
+ * `autoReps`, which an exercise can turn off for itself (`target.autoReps === false`). Stop auto
+ * and a saved or after-the-fact workout end it as they end the holds.
  */
-export function nextAutoHold (S, isTimed) {
+export function autoRepsFor (S, target) {
+  const A = S && S.active
+  if (!A || A.autoHoldsOff === true || A.editingWorkoutId || A.backfill) return false
+  if (target && target.autoReps === false) return false
+  return S.autoReps === true
+}
+
+/**
+ * How a reps set plays out by itself: `{ reps, repSec, plan }` (its reps, the seconds of one, the
+ * seconds of the set), or null for a set the clock cannot run: no number of reps (an AMRAP "max",
+ * an empty row with no plan) or more than 100.
+ */
+export function guidedRepsPlan (row, target) {
+  const reps = Math.round(Number(row && row.r) || Number(target && target.reps) || 0)
+  if (!(reps > 0) || reps > 100) return null
+  const per = repSec(tempoOf(target, row)) || GUIDED_REP_SEC
+  return { reps, repSec: per, plan: reps * per }
+}
+
+/**
+ * The set the chain starts next: `{ idx, i, id, plan, current }` (entry, set, exercise id, its
+ * seconds, and whether it is in the exercise marked current), or null when the next thing to do
+ * is not a set that starts by itself. A reps set that runs by itself (`isReps`, with autoReps on)
+ * also carries `reps` and `repSec`. Any other reps set, a per-side row or an exercise with auto
+ * off ends the chain there: the workout goes on as it always did.
+ */
+export function nextAutoHold (S, isTimed, { isReps = null } = {}) {
   const A = S && S.active
   if (!A || !Array.isArray(A.entries) || !A.entries.length) return null
   const next = nextOpenSet(A.entries, A.cur)
   if (!next || next.side) return null
   const e = A.entries[next.idx]
-  if (!e || !isTimed(next.idx) || !autoHoldsFor(S, e.target)) return null
-  return { idx: next.idx, i: next.i, id: e.id, plan: holdPlanSec(e.sets[next.i]), current: !!next.current }
+  if (!e) return null
+  const at = { idx: next.idx, i: next.i, id: e.id, current: !!next.current }
+  if (isTimed(next.idx)) return autoHoldsFor(S, e.target) ? { ...at, plan: holdPlanSec(e.sets[next.i]) } : null
+  if (!isReps || !isReps(next.idx) || !autoRepsFor(S, e.target)) return null
+  const g = guidedRepsPlan(e.sets[next.i], e.target)
+  return g ? { ...at, plan: g.plan, reps: g.reps, repSec: g.repSec } : null
+}
+
+/** Which rep of a reps set that runs by itself the clock is on (1-based, never past the last). */
+export function guidedRepAt (wk, now = Date.now()) {
+  const reps = Math.max(1, Math.round(wk && wk.owner && wk.owner.reps || 1))
+  const per = Math.max(1, Number(wk && wk.owner && wk.owner.repSec) || GUIDED_REP_SEC)
+  const left = wk && wk.paused ? Math.round(wk.left || 0) : Math.max(0, ((wk && wk.endsAt) - now) / 1000)
+  const gone = Math.max(0, (wk && wk.total || 0) - left)
+  return Math.min(reps, Math.floor(gone / per) + 1)
 }
 
 /**

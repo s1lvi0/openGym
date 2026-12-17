@@ -6168,4 +6168,7 @@ export default {
   "Hold each rep (s)": "Išlaikymas kiekviename pakartojime (s)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "Kiekvienas pakartojimas: į padėtį, išlaikyk {0} s, atgal į ramybę. Treniruotėje vedlys skaičiuoja už tave.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "Reabilitacijai ir kontroliuojamam darbui: kiekviename pakartojime sustok padėtyje. 0 išjungta.",
+  "Set done: {0}": "Serija atlikta: {0}",
+  "Reps sets run by themselves": "Pakartojimų serijos vyksta pačios",
+  "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "Kiekviena pakartojimų serija vyksta pagal savo tempą arba po 3 sekundes pakartojimui, tada poilsis ir kita serija. Pradėkite nuo juostos po treniruote, o paspaudę Atlikta seriją baigsite anksčiau.",
 }

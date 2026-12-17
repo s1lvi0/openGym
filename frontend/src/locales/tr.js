@@ -6172,4 +6172,7 @@ export default {
   "Hold each rep (s)": "Her tekrarda tutma (sn)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "Her tekrar: pozisyona gel, {0} sn tut, dinlenmeye dön. Antrenmanda bir rehber senin için sayar.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "Rehabilitasyon ve kontrollü çalışma için: her tekrarda pozisyonda kal. 0 kapalı demek.",
+  "Set done: {0}": "Set bitti: {0}",
+  "Reps sets run by themselves": "Tekrarlı setler kendiliğinden ilerler",
+  "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "Her tekrarlı set kendi temposuna göre, yoksa tekrar başına 3 saniyeyle ilerler, ardından dinlenme ve sonraki set gelir. Antrenmanın altındaki çubuktan başlatın, bir seti erken bitirmek için Bitti'ye dokunun.",
 }

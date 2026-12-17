@@ -87,3 +87,19 @@ describe('a hold across a reload', () => {
     expect(restoreWork()).toBe(false)
   })
 })
+
+describe('a reps set that runs by itself, with no workout screen to hand it to', () => {
+  it('is ticked with its reps, and gets no seconds', () => {
+    useUI.getState().startWork(30, 'Squat', null, { idx: 0, i: 0, id: 'squat', reps: 5, repSec: 6 }, { auto: true })
+    vi.advanceTimersByTime(31_000)
+    const st = useStore.getState().S.active.entries[0].sets[0]
+    expect(st).toMatchObject({ done: true, r: 5, w: 100 })
+    expect(st.sec).toBeUndefined()
+  })
+  it('fills reps the row had none of', () => {
+    useStore.getState().S.active.entries[0].sets[0] = { w: 100 }
+    useUI.getState().startWork(30, 'Squat', null, { idx: 0, i: 0, id: 'squat', reps: 5, repSec: 6 }, { auto: true })
+    useUI.getState().finishWorkEarly()
+    expect(useStore.getState().S.active.entries[0].sets[0]).toMatchObject({ done: true, r: 5 })
+  })
+})

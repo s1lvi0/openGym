@@ -6112,4 +6112,7 @@ export default {
   "Hold each rep (s)": "Hold i hver gentagelse (sek.)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "Hver gentagelse: ind i positionen, hold {0} sek., tilbage til hvile. Under træningen tæller en guide for dig.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "Til genoptræning og kontrolleret arbejde: bliv i positionen i hver gentagelse. 0 er slået fra.",
+  "Set done: {0}": "Sæt færdigt: {0}",
+  "Reps sets run by themselves": "Sæt med gentagelser kører af sig selv",
+  "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "Hvert sæt gentagelser kører efter sit tempo, eller 3 sekunder pr. gentagelse, derefter pausen og næste sæt. Start fra bjælken under træningen, og tryk Færdig for at slutte et sæt tidligt.",
 }

@@ -6079,4 +6079,7 @@ export default {
   "Hold each rep (s)": "החזקה בכל חזרה (ש׳)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "כל חזרה: לתנוחה, החזק {0} ש׳, חזרה למנוחה. באימון מדריך סופר בשבילך.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "לשיקום ולעבודה מבוקרת: עצור בתנוחה בכל חזרה. 0 זה כבוי.",
+  "Set done: {0}": "הסט הושלם: {0}",
+  "Reps sets run by themselves": "סטים של חזרות רצים לבד",
+  "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "כל סט חזרות רץ לפי הטמפו שלו, או 3 שניות לחזרה, ואז המנוחה והסט הבא. מתחילים מהסרגל שמתחת לאימון, ולוחצים סיום כדי לסיים סט מוקדם.",
 }

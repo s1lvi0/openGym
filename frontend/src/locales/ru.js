@@ -6176,4 +6176,7 @@ export default {
   "Hold each rep (s)": "Удержание в каждом повторе (с)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "Каждый повтор: в позицию, удерживай {0} с, назад в покой. На тренировке подсказка считает за тебя.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "Для реабилитации и контролируемой работы: замирай в позиции на каждом повторе. 0 = выкл.",
+  "Set done: {0}": "Подход выполнен: {0}",
+  "Reps sets run by themselves": "Подходы на повторения идут сами",
+  "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "Каждый подход на повторения идёт по своему темпу или по 3 секунды на повторение, затем отдых и следующий подход. Запустите с панели под тренировкой, а Готово завершает подход раньше.",
 }

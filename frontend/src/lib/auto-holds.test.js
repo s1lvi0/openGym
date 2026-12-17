@@ -1,7 +1,7 @@
 // Timed holds that run themselves: the pure decisions (which hold comes next, what a hold logs,
 // when the chain waits, what a locked phone is told). The clocks are store/useUI.auto-holds.test.js.
 import { describe, expect, it } from 'vitest'
-import { COUNT_IN_SEC, autoHoldsFor, chainCues, forecastHolds, heldSec, holdPlanSec, nextAutoHold, phaseLeft, resumedEnd, shouldWait } from './auto-holds.js'
+import { COUNT_IN_SEC, GUIDED_REP_SEC, autoHoldsFor, autoRepsFor, chainCues, guidedRepAt, guidedRepsPlan, forecastHolds, heldSec, holdPlanSec, nextAutoHold, phaseLeft, resumedEnd, shouldWait } from './auto-holds.js'
 
 const hold = (sec, extra = {}) => ({ sec, done: false, ...extra })
 const timedEntry = (id, sets, target = {}, extra = {}) => ({ id, target: { mode: 'time', ...target }, sets, ...extra })
@@ -139,5 +139,58 @@ describe('what a locked phone is told', () => {
     expect(forecastHolds(ss, { idx: 0, i: 0 }, { isTimed: isTimedIn(ss) })).toEqual([])
     const off = session([timedEntry('a', [hold(30), hold(30)])], { S: { autoHolds: false } })
     expect(forecastHolds(off, { idx: 0, i: 0 }, { isTimed: isTimedIn(off) })).toEqual([])
+  })
+})
+
+describe('reps sets that run by themselves (the Play mode)', () => {
+  const isRepsIn = S => idx => S.active.entries[idx]?.target?.mode === 'reps'
+  const repsSession = (entries, extra = {}) => session(entries, { S: { autoReps: true, ...extra } })
+  const repsTarget = (id, sets, target = {}) => ({ id, target: { mode: 'reps', ...target }, sets })
+
+  it('is off by default, follows the setting, and an exercise can turn it off for itself', () => {
+    expect(autoRepsFor({ active: { entries: [] } }, {})).toBe(false)
+    expect(autoRepsFor({ autoReps: true, active: { entries: [] } }, {})).toBe(true)
+    expect(autoRepsFor({ autoReps: true, active: {} }, { autoReps: false })).toBe(false)
+  })
+  it('stops after Stop auto, and never runs in a saved workout or one entered later', () => {
+    expect(autoRepsFor({ autoReps: true, active: { autoHoldsOff: true } }, {})).toBe(false)
+    expect(autoRepsFor({ autoReps: true, active: { editingWorkoutId: 'x' } }, {})).toBe(false)
+    expect(autoRepsFor({ autoReps: true, active: { backfill: true } }, {})).toBe(false)
+  })
+  it('plays the reps at the tempo, else three seconds a rep', () => {
+    expect(guidedRepsPlan({ r: 10 }, { tempo: '3-1-1-0' })).toEqual({ reps: 10, repSec: 5, plan: 50 })
+    expect(guidedRepsPlan({ r: 8, tempo: '2-0-1-0' }, { tempo: '3-1-1-0' })).toEqual({ reps: 8, repSec: 3, plan: 24 })
+    expect(guidedRepsPlan({ r: 12 }, {})).toEqual({ reps: 12, repSec: GUIDED_REP_SEC, plan: 36 })
+    expect(guidedRepsPlan({}, { reps: 15 })).toEqual({ reps: 15, repSec: 3, plan: 45 })
+  })
+  it('leaves a set with no number of reps to the hand', () => {
+    expect(guidedRepsPlan({ r: 'max' }, { reps: 'max' })).toBeNull()
+    expect(guidedRepsPlan({}, {})).toBeNull()
+    expect(guidedRepsPlan({ r: 500 }, {})).toBeNull()
+  })
+  it('is the next set after a hold, with its reps and their seconds', () => {
+    const S = repsSession([timedEntry('plank', [hold(30, { done: true })]), repsTarget('lunge', [{ r: 10 }, { r: 10 }])])
+    expect(nextAutoHold(S, isTimedIn(S), { isReps: isRepsIn(S) })).toEqual({ idx: 1, i: 0, id: 'lunge', current: false, plan: 30, reps: 10, repSec: 3 })
+  })
+  it('still stops at a reps set when the setting is off, or nobody asked about reps', () => {
+    const S = session([timedEntry('plank', [hold(30, { done: true })]), repsTarget('lunge', [{ r: 10 }])])
+    expect(nextAutoHold(S, isTimedIn(S), { isReps: isRepsIn(S) })).toBeNull()
+    S.autoReps = true
+    expect(nextAutoHold(S, isTimedIn(S))).toBeNull()
+  })
+  it('runs reps sets without holds running by themselves', () => {
+    const S = repsSession([repsTarget('lunge', [{ r: 10, done: true }, { r: 8 }]), timedEntry('plank', [hold(30)])], { autoHolds: false })
+    expect(nextAutoHold(S, isTimedIn(S), { isReps: isRepsIn(S) })).toMatchObject({ idx: 0, i: 1, reps: 8, plan: 24 })
+    S.active.entries[0].sets[1].done = true
+    expect(nextAutoHold(S, isTimedIn(S), { isReps: isRepsIn(S) })).toBeNull()
+  })
+  it('counts the rep the clock is on', () => {
+    const wk = { total: 30, endsAt: 30_000, owner: { reps: 10, repSec: 3 } }
+    expect(guidedRepAt(wk, 0)).toBe(1)
+    expect(guidedRepAt(wk, 2_900)).toBe(1)
+    expect(guidedRepAt(wk, 3_000)).toBe(2)
+    expect(guidedRepAt(wk, 29_999)).toBe(10)
+    expect(guidedRepAt(wk, 31_000)).toBe(10)
+    expect(guidedRepAt({ ...wk, paused: true, left: 15 })).toBe(6)
   })
 })

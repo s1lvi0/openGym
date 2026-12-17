@@ -6172,4 +6172,7 @@ export default {
   "Hold each rep (s)": "每次保持（秒）",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "每一次：到位，保持 {0} 秒，回到放松。训练中会有引导帮你计数。",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "适合康复和控制训练：每一次都在该姿势停住。0 为关闭。",
+  "Set done: {0}": "组完成：{0}",
+  "Reps sets run by themselves": "次数组会自动进行",
+  "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "每组次数按节奏进行，没有节奏则每次 3 秒，然后休息并进入下一组。从训练下方的栏开始，点完成可提前结束一组。",
 }

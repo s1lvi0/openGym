@@ -6079,4 +6079,7 @@ export default {
   "Hold each rep (s)": "Pito joka toistossa (s)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "Joka toisto: asentoon, pidä {0} s, takaisin lepoon. Treenissä opas laskee puolestasi.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "Kuntoutukseen ja hallittuun liikkeeseen: pysähdy asentoon joka toistossa. 0 on pois.",
+  "Set done: {0}": "Sarja valmis: {0}",
+  "Reps sets run by themselves": "Toistosarjat etenevät itsestään",
+  "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "Jokainen toistosarja etenee tempon tahdissa, tai 3 sekuntia toistoa kohden, sitten lepo ja seuraava sarja. Aloita treenin alla olevasta palkista ja lopeta sarja aiemmin napauttamalla Valmis.",
 }

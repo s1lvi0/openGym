@@ -2311,14 +2311,45 @@ function ActiveWorkout() {
     mutEntry(idx, en => { en.sets[i].sec = elapsed; delete en.sets[i].planSec })
     const restBefore = useUI.getState().timer
     if (!useStore.getState().S.active.entries[idx].sets[i].done) toggle(idx, i, undefined, { quiet: chimed, onFocusProgress })
-    // Holds that run themselves (lib/auto-holds.js). A hold that ran out while the phone was locked
-    // is heard of late: its set is logged at the time it ended and its rest started then, so the
-    // rest is as far along as it would have been. With no rest after it, the next hold counts in.
+    // Holds that run themselves (lib/auto-holds.js): the chain goes on from here.
+    chainOn(idx, i, restBefore, endedAt)
+  }
+  // After a set the chain ran (a hold, or reps that ran by themselves): a set that ended while the
+  // phone was locked is heard of late, so it is logged at the time it ended and its rest started
+  // then, as far along as it would have been. With no rest after it, the next set counts in.
+  const chainOn = (idx, i, restBefore, endedAt) => {
     const late = endedAt && Date.now() - endedAt > 1000 ? endedAt : null
     if (late) mutEntry(idx, en => { if (en.sets[i]?.done) en.sets[i].at = late })
     const rest = useUI.getState().timer
     if (rest && rest !== restBefore && !rest.ready && !rest.paused) { if (late) useUI.getState().backdateRest?.(late); return }
     useUI.getState().autoAfterHold?.(late || Date.now())
+  }
+  // A reps set that runs by itself (Play, lib/auto-holds.js): the clock of its reps at their tempo,
+  // on the hold's bar, then the set ticked with the reps it asked for, as a tap on it would.
+  const startGuided = (owner, { startedAt = null } = {}) => {
+    if (editing) return
+    const e = A.entries[owner.idx]
+    if (!e?.sets?.[owner.i]) return
+    unlock(S.sound)
+    const at = { idx: owner.idx, i: owner.i }
+    useUI.getState().startWork(owner.plan, exerciseNameText(exOr(e.id)), guidedDone(at, owner.reps),
+      { idx: owner.idx, i: owner.i, id: e.id, reps: owner.reps, repSec: owner.repSec }, { startedAt, auto: true })
+    holdAt = { owner: at, idx: at.idx, i: at.i }
+  }
+  // What the reps clock hands back: at its end or its Done the set is ticked (an empty reps cell
+  // gets the reps it asked for); displaced by a rest, nothing, the row stays as it was.
+  const guidedDone = (owner, reps) => (elapsed, { abandoned = false, chimed = false, endedAt = null } = {}) => {
+    const { idx } = owner
+    const mine = holdAt?.owner === owner
+    const i = mine ? holdAt.i : owner.i
+    if (mine) holdAt = null
+    if (abandoned) return
+    const row = useStore.getState().S.active?.entries?.[idx]?.sets?.[i]
+    if (!row) return
+    if (!(Number(row.r) > 0) && reps > 0) mutEntry(idx, en => { en.sets[i].r = reps })
+    const restBefore = useUI.getState().timer
+    if (!row.done) toggle(idx, i, undefined, { quiet: chimed })
+    chainOn(idx, i, restBefore, endedAt)
   }
   // What the chain needs from this screen (store/useUI.js bindAuto): the next hold that starts by
   // itself, the move to its exercise, its start, and the holds after it for the locked phone.
@@ -2327,13 +2358,19 @@ function ActiveWorkout() {
     const en = live?.entries?.[idx]
     return !!en && modeOf({ ...(en.target || {}), id: en.id }) === 'time'
   }
+  const repsAt = idx => {
+    const live = useStore.getState().S.active
+    const en = live?.entries?.[idx]
+    return !!en && modeOf({ ...(en.target || {}), id: en.id }) === 'reps'
+  }
   const autoStartRef = useRef(null)
   autoStartRef.current = (owner, startedAt) => {
     const live = useStore.getState().S.active
     const en = live?.entries?.[owner.idx]
     // Only the set it counted in for, while it is still that one and still open.
     if (!en || en.id !== owner.id || !en.sets?.[owner.i] || en.sets[owner.i].done || useUI.getState().work) return
-    startTimed(owner.idx, owner.i, undefined, { startedAt })
+    if (owner.reps) startGuided(owner, { startedAt })
+    else startTimed(owner.idx, owner.i, undefined, { startedAt })
   }
   // The switch pause of a per-side hold ran out with nothing counting in (holds that start by
   // themselves count the other side in on their own, lib/auto-holds.js): the pause belongs to the
@@ -2357,7 +2394,7 @@ function ActiveWorkout() {
   useEffect(() => useUI.getState().bindAuto?.({
     peek: () => {
       const live = useStore.getState().S
-      const next = nextAutoHold(live, timedAt)
+      const next = nextAutoHold(live, timedAt, { isReps: repsAt })
       return next && { ...next, label: exerciseNameText(exOr(next.id)) }
     },
     focus: owner => { if (!owner.current) update(s => { if (s.active && s.active.entries?.[owner.idx]?.id === owner.id) s.active.cur = owner.idx }) },
@@ -2369,12 +2406,16 @@ function ActiveWorkout() {
   // A hold that came back from a reload has no handler yet: this screen gives it its own.
   const holdDoneRef = useRef(holdDone)
   holdDoneRef.current = holdDone
+  const guidedDoneRef = useRef(guidedDone)
+  guidedDoneRef.current = guidedDone
   useEffect(() => {
     useUI.getState().bindWork?.(wk => {
       // From here on it is tracked like a hold started on this screen (holdAt), so a set copied or
       // removed above it moves it along.
       const owner = { idx: wk.owner.idx, i: wk.owner.i }
       holdAt = { owner, idx: owner.idx, i: owner.i }
+      // A reps set that ran by itself ticks its set; a hold writes the seconds it held.
+      if (wk.owner.reps) return (...a) => guidedDoneRef.current(owner, wk.owner.reps)(...a)
       return (...a) => holdDoneRef.current(owner, wk.total)(...a)
     })
   }, [])

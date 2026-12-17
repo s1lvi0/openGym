@@ -6169,4 +6169,7 @@ export default {
   "Hold each rep (s)": "Утримання в кожному повторі (с)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "Кожен повтор: у позицію, утримуй {0} с, назад у спокій. На тренуванні підказка рахує за тебе.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "Для реабілітації та контрольованої роботи: завмирай у позиції на кожному повторі. 0 = вимк.",
+  "Set done: {0}": "Підхід виконано: {0}",
+  "Reps sets run by themselves": "Підходи на повторення йдуть самі",
+  "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "Кожен підхід на повторення йде за своїм темпом або по 3 секунди на повторення, потім відпочинок і наступний підхід. Запустіть із панелі під тренуванням, а Готово завершує підхід раніше.",
 }

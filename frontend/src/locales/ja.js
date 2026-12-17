@@ -6104,4 +6104,7 @@ export default {
   "Hold each rep (s)": "各レップのキープ（秒）",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "各レップ：姿勢をとって{0}秒キープし、元に戻す。ワークアウト中はガイドが数えてくれます。",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "リハビリやコントロール重視の練習に：各レップでその姿勢で止まります。0でオフ。",
+  "Set done: {0}": "セット完了：{0}",
+  "Reps sets run by themselves": "レップのセットが自動で進みます",
+  "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "レップのセットはテンポに合わせて、なければ1レップ3秒で進み、休憩のあと次のセットへ。ワークアウト下のバーから開始し、早く終えるときは完了をタップします。",
 }

@@ -6192,4 +6192,7 @@ export default {
   "Hold each rep (s)": "Jede Wdh. halten (s)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "Jede Wiederholung: in Position, {0} s halten, zurück in die Ruhe. Im Training zählt eine Anleitung für dich mit.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "Für Reha und kontrollierte Übungen: bei jeder Wiederholung in der Position bleiben. 0 ist aus.",
+  "Set done: {0}": "Satz geschafft: {0}",
+  "Reps sets run by themselves": "Wiederholungssätze laufen von selbst",
+  "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "Jeder Wiederholungssatz läuft im Takt seines Tempos, sonst 3 Sekunden pro Wiederholung, dann die Pause und der nächste Satz. Starte über die Leiste unter dem Training, mit Fertig endet ein Satz früher.",
 }

@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { uid } from '../lib/format.ts'
-import { beep, chime, vibrate, alertBuzz } from '../lib/sound.js'
+import { beep, chime, vibrate, alertBuzz, unlock } from '../lib/sound.js'
 import { restSoundOf } from '../lib/rest-sounds.js'
 import { toneFor, REST_KINDS } from '../lib/user-sounds.js'
 import { api } from '../lib/api.js'
@@ -11,7 +11,7 @@ import { armRestAlert, bindNativeRest, disarmRestAlert, holdRestAlert, toneNativ
 import { useStore } from './useStore.js'
 import { REST_MAX } from '../lib/duration.js'
 import { accentValue } from '../lib/accent.js'
-import { COUNT_IN_SEC, chainCues, heldSec, phaseLeft, resumedEnd, shouldWait } from '../lib/auto-holds.js'
+import { COUNT_IN_SEC, chainCues, guidedRepAt, heldSec, phaseLeft, resumedEnd, shouldWait } from '../lib/auto-holds.js'
 import { cues, bindCueState } from '../lib/spoken-cues.js'
 import { restNextLine, restOverTitle } from '../lib/rest-next.js'
 
@@ -28,7 +28,9 @@ import { restNextLine, restOverTitle } from '../lib/rest-next.js'
 let autoHooks = null
 export function bindAuto (h) {
   autoHooks = h
-  return () => { if (autoHooks === h) autoHooks = null }
+  // `autoBound`: the workout screen is there to start a set, so the bar can offer Play.
+  if (useUI.getState().autoBound !== true) useUI.setState({ autoBound: true })
+  return () => { if (autoHooks === h) { autoHooks = null; useUI.setState({ autoBound: false }) } }
 }
 const autoPeek = () => { try { return autoHooks?.peek?.() || null } catch { return null } }
 // The switch pause between the two sides of one timed set is part of that set, which you already
@@ -39,6 +41,9 @@ const autoWords = {
   go: n => t('Go! {0}', n),
   done: n => t('Hold done: {0}', n),
 }
+// A reps set that runs by itself (lib/auto-holds.js) ends with its set done, not a hold.
+const repsWords = { ...autoWords, done: n => t('Set done: {0}', n) }
+const wordsFor = owner => (owner && owner.reps ? repsWords : autoWords)
 // A hold never starts under a sheet, or while a field has the keyboard (lib/auto-holds.js shouldWait).
 const autoMustWait = () => {
   const a = typeof document !== 'undefined' ? document.activeElement : null
@@ -71,7 +76,7 @@ const bookRestEnd = (endsAt, totalSec, kind) => {
   // The rest before a hold that starts by itself: its end is the count-in, and the alerts after
   // it (go, hold done, the next ones) are booked with it, for a phone that stays locked.
   const next = autoPeek()
-  const chain = next ? chainCues({ start: 'rest', at: endsAt, name: next.label, plan: next.plan, forecast: autoForecast(next), words: autoWords }) : null
+  const chain = next ? chainCues({ start: 'rest', at: endsAt, name: next.label, plan: next.plan, forecast: autoForecast(next), words: wordsFor(next) }) : null
   armRestAlert(endsAt, { title: chain ? chain.title : switching ? t('Switch sides') : restOverTitle(line), countdownTitle: switching ? t('Switch sides') : t('Rest'), totalSec, ...alertPrefs(S, switching ? null : useUI.getState().timer?.rk), ...(chain ? { cues: chain.cues } : {}) })
     .then(ok => {
       // Only for the rest that asked: one skipped or moved since then has booked its own end.
@@ -89,7 +94,7 @@ const autoForecast = owner => { try { return autoHooks?.forecast?.(owner) || [] 
 const bookAutoChain = (start, at, owner) => {
   if (!MOBILE || !owner || useStore.getState().tourSandbox) return
   const { S } = useStore.getState()
-  const chain = chainCues({ start, at, name: owner.label, plan: owner.plan, forecast: autoForecast(owner), words: autoWords })
+  const chain = chainCues({ start, at, name: owner.label, plan: owner.plan, forecast: autoForecast(owner), words: wordsFor(owner) })
   armRestAlert(at, { title: chain.title, totalSec: Math.max(1, Math.round((at - Date.now()) / 1000)), countdown: false, cues: chain.cues, ...alertPrefs(S) })
 }
 
@@ -198,6 +203,8 @@ const runWork = (set, get) => {
       return
     }
     if (left <= 3) { beep(snd, 660, 0.1); if (seenLive) cues.count(left) }
+    // A reps set that runs by itself (lib/auto-holds.js): a short tick as each new rep begins.
+    else if (seenLive && wk.owner?.reps && guidedRepAt(wk, wk.endsAt - left * 1000) > guidedRepAt({ ...wk, paused: true })) beep(snd, 880, 0.05)
     set({ work: { ...wk, left } })
   }
   // Each tick aims at the next whole second before the end, from where the clock is now: a late
@@ -232,6 +239,14 @@ const ownerDone = wk => !wk?.owner ? null : (elapsed, { abandoned = false } = {}
   const { idx, i } = wk.owner
   useStore.getState().update(s => {
     const st = s.active.entries[idx].sets[i]
+    // A reps set that ran by itself (lib/auto-holds.js) holds no seconds: its reps are what it logs.
+    if (wk.owner.reps) {
+      if (abandoned || st.sides) return
+      if (!(Number(st.r) > 0)) st.r = wk.owner.reps
+      st.done = true
+      st.at = Date.now()
+      return
+    }
     st.sec = elapsed
     if (abandoned) { if (st.planSec == null) st.planSec = wk.total; return }
     delete st.planSec
@@ -322,6 +337,7 @@ export const useUI = create((set, get) => ({
   countIn: null,       // the 3-2-1 before a hold that starts by itself — { owner, left, total, endsAt, paused?, waiting? }
   autoSay: '',         // what the count-in last said, for a screen reader (RestTimer.jsx, a polite live region)
   timerFlashId: 0,     // changing the id retriggers the theme-blink visual alert
+  autoBound: false,     // the workout screen's hooks are bound (bindAuto): Play can start a set
   bindAuto(h) { return bindAuto(h) },   // the workout screen's hooks for holds that run themselves
 
   flashTimer() {
@@ -564,7 +580,7 @@ export const useUI = create((set, get) => ({
     // A hold started by hand rings at its end too, for a phone locked mid-plank (#1824): a hold
     // that runs itself books its chain below, a hand hold had nothing. The rest after it replaces it.
     const booked = !auto && MOBILE && !useStore.getState().tourSandbox
-    set({ work: { left: total, total, endsAt, label, overtime: useStore.getState().S.timedSetOvertime === true, ...(owner ? { owner } : {}), ...(auto ? { auto: true } : {}), ...(booked ? { booked: true } : {}) } })
+    set({ work: { left: total, total, endsAt, label, overtime: !owner?.reps && useStore.getState().S.timedSetOvertime === true, ...(owner ? { owner } : {}), ...(auto ? { auto: true } : {}), ...(booked ? { booked: true } : {}) } })
     if (auto && owner) bookAutoChain('hold', endsAt, { ...owner, label, plan: total })
     else if (booked) {
       armRestAlert(endsAt, { title: autoWords.done(label || t('Hold')), totalSec: total, countdown: false, ...alertPrefs(useStore.getState().S) })
@@ -705,6 +721,16 @@ export const useUI = create((set, get) => ({
     if (tm && !tm.ready) return false
     return get().autoAfterRest(at)
   },
+  // The set Play would start: the next one that runs by itself, or null (no workout screen bound,
+  // or the next set is one for the hand).
+  peekAuto() { return get().autoBound ? autoPeek() : null },
+  // Play (the bar under the workout, with nothing counting): the next set that runs by itself
+  // counts in now, and the chain goes on from there. A tap, so the audio may start here (iOS).
+  playAuto() {
+    if (get().work || get().countIn) return false
+    try { unlock(!!useStore.getState().S.sound) } catch { /* the count-in still shows */ }
+    return get().autoAfterRest()
+  },
   // The rest's Skip (the bar, the phone's notification, the Lock Screen): the rest ends, and the
   // next hold counts in when it starts by itself.
   skipRest(at = Date.now()) {
@@ -731,7 +757,8 @@ export const useUI = create((set, get) => ({
     if (s.countIn) { s.startCountIn(s.countIn.owner); return }
     const wk = s.work
     if (!wk?.owner) return
-    const owner = { idx: wk.owner.idx, i: wk.owner.i, id: wk.owner.id, plan: wk.total, label: wk.label }
+    // The owner as it was, a reps set's reps and their seconds with it, so it starts the same set again.
+    const owner = { ...wk.owner, plan: wk.total, label: wk.label }
     s.stopWork()
     get().startCountIn(owner)
   },

@@ -831,6 +831,13 @@ export default function Settings({ page = null, find = null, via = null, entryKe
             <Switch aria-label={t('Timed holds start by themselves')} checked={S.autoHolds === true}
               onChange={v => update(s => { s.autoHolds = v })} />
           </Row>
+          {/* Reps sets that run themselves, the Play mode (lib/auto-holds.js): a set of reps on the
+              clock of its tempo, or 3 s a rep, then ticked, its rest, and the next set. Off by default. */}
+          <Row icon="play" iconTint="var(--green)" title={t('Reps sets run by themselves')}
+            subtitle={t('Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.')}>
+            <Switch aria-label={t('Reps sets run by themselves')} checked={S.autoReps === true}
+              onChange={v => update(s => { s.autoReps = v })} />
+          </Row>
         </Section>
         {/* The lean workout screen keeps the sets and one "more" button per exercise; each switch
             brings one of the old always-visible button groups back for people who liked them. */}

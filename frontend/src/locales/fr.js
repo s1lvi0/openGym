@@ -6172,4 +6172,7 @@ export default {
   "Hold each rep (s)": "Maintien par répétition (s)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "À chaque répétition : en position, tenir {0} s, retour au repos. Pendant la séance, un guide compte pour toi.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "Pour la rééducation et le travail contrôlé : tiens la position à chaque répétition. 0 = désactivé.",
+  "Set done: {0}": "Série faite : {0}",
+  "Reps sets run by themselves": "Les séries de répétitions avancent toutes seules",
+  "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "Chaque série de répétitions suit le chrono de son tempo, ou 3 secondes par répétition, puis son repos et la série suivante. Lancez depuis la barre sous la séance, et touchez Terminé pour finir une série plus tôt.",
 }
