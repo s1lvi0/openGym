@@ -18,6 +18,7 @@ import { weekTally, queueOf } from './queue.ts'
 import { scheduleModeOf } from './rotation.js'
 import { weekKey, weekStartOf, todayISO } from './format.ts'
 import { effectiveRoutineIds } from './history.ts'
+import { activityCovers } from './activity-credit.js'
 
 export const WEEK_TARGET_MAX = 7
 
@@ -56,6 +57,7 @@ function todayOpen(S, today) {
   if (!ids.length) return false
   const queueIds = queueOf(S)?.ids || []
   const logged = S.workouts.filter(w => w && w.d === today)
-  const covered = id => !queueIds.includes(id) && logged.some(w => (Array.isArray(w.routineIds) ? w.routineIds : [w.routineId]).includes(id))
+  // A run the watch saved today covers today's planned run (lib/activity-credit.js).
+  const covered = id => !queueIds.includes(id) && (logged.some(w => (Array.isArray(w.routineIds) ? w.routineIds : [w.routineId]).includes(id)) || activityCovers(S, id, today))
   return !ids.every(covered)
 }

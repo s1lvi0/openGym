@@ -54,6 +54,7 @@
 
 import { isoOf, todayISO, weekKey, weekStartOf } from './format.ts'
 import { dayPicks } from './day-pick.ts'
+import { activityCredits } from './activity-credit.js'
 import type { ISODate, State, Workout } from '../types/model.ts'
 import type { QueueView, ReadQueue, WeekTally } from '../types/library.ts'
 
@@ -248,7 +249,14 @@ export function weekTally(S: State, today: ISODate): WeekTally {
   const loop = loopIds(S)
   const ownIds = (ids: string[] | string | null | undefined) => ([] as string[]).concat(ids || []).filter(id => S.routines.some(r => r.id === id) && unqueued(id) && !loop.has(id))
   const ownDays = Object.values<string[] | undefined>(S.week || {}).filter(ids => ownIds(ids).length).length
-  if (!q) return { done: thisWeek.length, planned: ownDays }
+  // A run the watch saved stands for the week's planned run (lib/activity-credit.js): without it a
+  // run done outside the app left its day "to do" all week.
+  if (!q) {
+    const days = Object.values<string[] | undefined>(S.week || {}).map(ownIds).filter(ids => ids.length)
+    let credits = 0
+    try { credits = activityCredits(S, { days, ws, week, today }) } catch { credits = 0 }
+    return { done: thisWeek.length + credits, planned: ownDays }
+  }
   // The workout that earns each session its credit is the earliest one the DONE RULE accepts
   // (by date, not array position — a backfilled log is not always in order); every other
   // workout this week is training on top, and so is a crediting workout's own half.
