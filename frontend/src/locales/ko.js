@@ -6175,4 +6175,5 @@ export default {
   "Set done: {0}": "세트 완료: {0}",
   "Reps sets run by themselves": "반복 세트가 알아서 진행돼요",
   "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "반복 세트마다 템포에 맞춰, 템포가 없으면 반복당 3초로 진행되고 휴식 후 다음 세트로 넘어가요. 운동 아래 바에서 시작하고, 일찍 끝내려면 완료를 누르세요.",
+  "~{0} min left": "약 {0}분 남음",
 }

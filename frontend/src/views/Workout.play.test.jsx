@@ -127,6 +127,17 @@ describe('Play: reps sets that run by themselves', () => {
     expect(entriesNow()[0].sets[0].sec).toBeUndefined()
   })
 
+  it('says in the header about how long the workout has left, and less as it goes', () => {
+    renderWorkout([lunge(2)])
+    // Two sets of 10 reps at 3 s, their count-ins and one rest of 20 s: 86 s, so ~2 min.
+    expect(container.querySelector('.whdr-left').textContent).toContain('~2 min left')
+    play()
+    wait(3000 + 30_000 + REST * 1000)
+    expect(container.querySelector('.whdr-left').textContent).toContain('~1 min left')
+    wait(3000 + 30_000)
+    expect(container.querySelector('.whdr-left')).toBeNull()
+  })
+
   it('Stop auto ends the chain for the rest of the workout', () => {
     renderWorkout([lunge(2)])
     play()

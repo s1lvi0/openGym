@@ -6230,4 +6230,5 @@ export default {
   "Set done: {0}": "اكتملت المجموعة: {0}",
   "Reps sets run by themselves": "مجموعات التكرارات تعمل تلقائيًا",
   "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "تسير كل مجموعة تكرارات على توقيت إيقاعها، أو 3 ثوانٍ لكل تكرار، ثم راحتها والمجموعة التالية. ابدأ من الشريط أسفل التمرين، واضغط تم لإنهاء مجموعة مبكرًا.",
+  "~{0} min left": "متبقٍ ~{0} د",
 }

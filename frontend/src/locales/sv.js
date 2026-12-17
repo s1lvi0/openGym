@@ -6222,4 +6222,5 @@ export default {
   "Set done: {0}": "Set klart: {0}",
   "Reps sets run by themselves": "Set med repetitioner går av sig själva",
   "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "Varje set med repetitioner går efter sitt tempo, eller 3 sekunder per repetition, sedan vilan och nästa set. Starta från fältet under passet och tryck Klar för att avsluta ett set tidigare.",
+  "~{0} min left": "~{0} min kvar",
 }

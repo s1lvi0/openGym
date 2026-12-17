@@ -6168,4 +6168,5 @@ export default {
   "Set done: {0}": "組數完成：{0}",
   "Reps sets run by themselves": "次數組會自動進行",
   "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "每組次數依照節奏進行，沒有節奏則每次 3 秒，接著休息並進入下一組。從訓練下方的列開始，點完成可提早結束一組。",
+  "~{0} min left": "剩約 {0} 分鐘",
 }

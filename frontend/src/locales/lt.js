@@ -6171,4 +6171,5 @@ export default {
   "Set done: {0}": "Serija atlikta: {0}",
   "Reps sets run by themselves": "Pakartojimų serijos vyksta pačios",
   "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "Kiekviena pakartojimų serija vyksta pagal savo tempą arba po 3 sekundes pakartojimui, tada poilsis ir kita serija. Pradėkite nuo juostos po treniruote, o paspaudę Atlikta seriją baigsite anksčiau.",
+  "~{0} min left": "liko ~{0} min",
 }

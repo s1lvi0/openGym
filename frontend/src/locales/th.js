@@ -6186,4 +6186,5 @@ export default {
   "Set done: {0}": "เซตเสร็จแล้ว: {0}",
   "Reps sets run by themselves": "เซตแบบนับครั้งเดินเองอัตโนมัติ",
   "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "แต่ละเซตแบบนับครั้งจะเดินตามจังหวะของมัน หรือครั้งละ 3 วินาที แล้วพักและไปเซตถัดไป เริ่มจากแถบใต้การออกกำลังกาย และแตะเสร็จแล้วเพื่อจบเซตก่อนเวลา",
+  "~{0} min left": "เหลือ ~{0} นาที",
 }

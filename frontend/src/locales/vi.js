@@ -6141,4 +6141,5 @@ export default {
   "Set done: {0}": "Xong hiệp: {0}",
   "Reps sets run by themselves": "Hiệp theo số lần tự chạy",
   "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "Mỗi hiệp theo số lần chạy theo nhịp tempo của nó, hoặc 3 giây mỗi lần, rồi nghỉ và sang hiệp tiếp theo. Bắt đầu từ thanh bên dưới buổi tập, chạm Xong để kết thúc hiệp sớm.",
+  "~{0} min left": "còn ~{0} phút",
 };

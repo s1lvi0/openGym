@@ -6179,4 +6179,5 @@ export default {
   "Set done: {0}": "Подход выполнен: {0}",
   "Reps sets run by themselves": "Подходы на повторения идут сами",
   "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "Каждый подход на повторения идёт по своему темпу или по 3 секунды на повторение, затем отдых и следующий подход. Запустите с панели под тренировкой, а Готово завершает подход раньше.",
+  "~{0} min left": "осталось ~{0} мин",
 }

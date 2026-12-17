@@ -6140,4 +6140,5 @@ export default {
   "Set done: {0}": "Set selesai: {0}",
   "Reps sets run by themselves": "Set repetisi berjalan otomatis",
   "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "Setiap set repetisi berjalan mengikuti tempo-nya, atau 3 detik per repetisi, lalu istirahat dan set berikutnya. Mulai dari bilah di bawah latihan, dan ketuk Selesai untuk mengakhiri set lebih awal.",
+  "~{0} min left": "sisa ~{0} mnt",
 };

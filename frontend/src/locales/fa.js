@@ -6141,4 +6141,5 @@ export default {
   "Set done: {0}": "ست انجام شد: {0}",
   "Reps sets run by themselves": "ست‌های تکراری خودکار اجرا می‌شوند",
   "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "هر ست تکرار با زمان‌بندی تمپوی خودش اجرا می‌شود، یا 3 ثانیه برای هر تکرار، سپس استراحت و ست بعدی. از نوار زیر تمرین شروع کنید و برای پایان زودتر یک ست، انجام شد را بزنید.",
+  "~{0} min left": "~{0} دقیقه مانده",
 }

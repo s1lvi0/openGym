@@ -6082,4 +6082,5 @@ export default {
   "Set done: {0}": "הסט הושלם: {0}",
   "Reps sets run by themselves": "סטים של חזרות רצים לבד",
   "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "כל סט חזרות רץ לפי הטמפו שלו, או 3 שניות לחזרה, ואז המנוחה והסט הבא. מתחילים מהסרגל שמתחת לאימון, ולוחצים סיום כדי לסיים סט מוקדם.",
+  "~{0} min left": "נותרו ~{0} דק׳",
 }

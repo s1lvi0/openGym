@@ -6141,4 +6141,5 @@ export default {
   "Set done: {0}": "Série hotová: {0}",
   "Reps sets run by themselves": "Série s opakováními běží samy",
   "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "Každá série opakování běží podle svého tempa, jinak 3 sekundy na opakování, pak pauza a další série. Spusť ji z lišty pod tréninkem a klepnutím na Hotovo sérii ukončíš dřív.",
+  "~{0} min left": "zbývá ~{0} min",
 }

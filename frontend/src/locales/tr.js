@@ -6175,4 +6175,5 @@ export default {
   "Set done: {0}": "Set bitti: {0}",
   "Reps sets run by themselves": "Tekrarlı setler kendiliğinden ilerler",
   "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "Her tekrarlı set kendi temposuna göre, yoksa tekrar başına 3 saniyeyle ilerler, ardından dinlenme ve sonraki set gelir. Antrenmanın altındaki çubuktan başlatın, bir seti erken bitirmek için Bitti'ye dokunun.",
+  "~{0} min left": "~{0} dk kaldı",
 }

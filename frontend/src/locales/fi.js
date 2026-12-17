@@ -6082,4 +6082,5 @@ export default {
   "Set done: {0}": "Sarja valmis: {0}",
   "Reps sets run by themselves": "Toistosarjat etenevät itsestään",
   "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "Jokainen toistosarja etenee tempon tahdissa, tai 3 sekuntia toistoa kohden, sitten lepo ja seuraava sarja. Aloita treenin alla olevasta palkista ja lopeta sarja aiemmin napauttamalla Valmis.",
+  "~{0} min left": "~{0} min jäljellä",
 }

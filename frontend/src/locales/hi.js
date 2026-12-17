@@ -6175,4 +6175,5 @@ export default {
   "Set done: {0}": "सेट पूरा: {0}",
   "Reps sets run by themselves": "रेप वाले सेट अपने आप चलते हैं",
   "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "हर रेप वाला सेट अपने टेम्पो की घड़ी पर चलता है, नहीं तो हर रेप 3 सेकंड, फिर आराम और अगला सेट। वर्कआउट के नीचे वाली पट्टी से शुरू करें, और सेट जल्दी खत्म करने के लिए हो गया दबाएँ।",
+  "~{0} min left": "~{0} मिनट बाकी",
 }

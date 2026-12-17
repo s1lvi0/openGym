@@ -6115,4 +6115,5 @@ export default {
   "Set done: {0}": "Sæt færdigt: {0}",
   "Reps sets run by themselves": "Sæt med gentagelser kører af sig selv",
   "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "Hvert sæt gentagelser kører efter sit tempo, eller 3 sekunder pr. gentagelse, derefter pausen og næste sæt. Start fra bjælken under træningen, og tryk Færdig for at slutte et sæt tidligt.",
+  "~{0} min left": "~{0} min tilbage",
 }

@@ -6185,4 +6185,5 @@ export default {
   "Set done: {0}": "Serie fatta: {0}",
   "Reps sets run by themselves": "Le serie a ripetizioni vanno da sole",
   "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "Ogni serie a ripetizioni segue il tempo dell’esercizio, o 3 secondi a ripetizione, poi il recupero e la serie successiva. Parti dalla barra sotto l’allenamento e tocca Fatto per chiudere prima una serie.",
+  "~{0} min left": "~{0} min alla fine",
 }

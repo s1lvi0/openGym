@@ -6195,4 +6195,5 @@ export default {
   "Set done: {0}": "Satz geschafft: {0}",
   "Reps sets run by themselves": "Wiederholungssätze laufen von selbst",
   "Each set of reps runs on the clock of its tempo, or 3 seconds a rep, then its rest and the next set. Start from the bar under the workout, and tap Done to end a set early.": "Jeder Wiederholungssatz läuft im Takt seines Tempos, sonst 3 Sekunden pro Wiederholung, dann die Pause und der nächste Satz. Starte über die Leiste unter dem Training, mit Fertig endet ein Satz früher.",
+  "~{0} min left": "noch ~{0} Min.",
 }
